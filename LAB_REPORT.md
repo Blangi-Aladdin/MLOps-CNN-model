@@ -34,3 +34,12 @@ conditions under which it was produced.
 Reproducing the experiment requires the original training code,
 dataset versions, hyperparameters, random seeds, and software
 environment.
+
+### Engineering Checkpoint 2 – Random Seeds
+
+No, random_state=42 does not guarantee bit-for-bit identical
+results across different CPUs, GPUs or software environments.
+
+A fixed seed controls pseudo-random number generation, but
+hardware differences, library versions and non-deterministic
+operations may still produce different results.
