@@ -6,3 +6,13 @@ stages:
       - src/validate_data.py
     outs:
       - reports/data_quality.json
+  prepare:
+    cmd: uv run --locked python -m src.prepare
+    deps:
+      - data/raw
+      - reports/data_quality.json
+      - src/prepare.py
+      - params.yaml
+    outs:
+      - data/processed
+      - reports/data_summary.json
