@@ -3,6 +3,12 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import sys
+import platform
+import subprocess
+from importlib.metadata import version
+
+import torch
 
 
 def training_data_identity(
@@ -42,7 +48,79 @@ def build_run_manifest(params: dict, device: str, mlflow_run_id: str) -> dict:
     Hints: subprocess, platform, importlib.metadata, torch,
     training_data_identity().
     """
-    raise NotImplementedError("Implement run provenance capture")
+    
+    # Récupère le commit Git, si un dépôt est disponible
+    try:
+        git_sha = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            text=True,
+            stderr=subprocess.DEVNULL
+        ).strip()
+    except subprocess.CalledProcessError:
+        git_sha = "unavailable"
+    # Vérifie si des modifications ne sont pas enregistrées dans Git
+    
+    try:
+        git_dirty = bool(
+            subprocess.check_output(
+                ["git", "status", "--porcelain"],
+                text=True,
+                stderr=subprocess.DEVNULL
+            ).strip()
+        )
+    except subprocess.CalledProcessError:
+        git_dirty = None
+    # Calcule l'identité des données d'entraînement et de validation
+    data_identity = training_data_identity()
+    # Récupère les versions des bibliothèques
+    software_versions = {
+        "python": platform.python_version(),
+        "torch": torch.__version__,
+        "torchvision": version("torchvision"),
+        "dvc": version("dvc"),
+        "mlflow": version("mlflow"),
+    }
+    # Récupère les informations du système et de CUDA
+    system_info = {
+        "os": platform.platform(),
+        "cuda_version": torch.version.cuda,
+        "cuda_available": torch.cuda.is_available(),
+        "device": device,
+    }
+    # Récupère les paramètres de l'expérience
+    training_info = {
+        "random_seed": params["train"]["random_state"],
+        "image_size": params["data"]["image_size"],
+        "training_params": params["train"],
+        "augmentation": params["augmentation"],
+        "mlflow_run_id": mlflow_run_id,
+    }
+    # Regroupe les métadonnées de l'expérience
+    manifest = {
+        "data": {
+            "training_data_identity": data_identity
+        },
+        "execution": {
+            "mlflow_run_id": mlflow_run_id,
+            "random_state": training_info["random_seed"],
+            "device": device
+        },
+        "environment": {
+            **software_versions,
+            **system_info
+        },
+        "configuration": {
+            "image_size": training_info["image_size"],
+            "training_params": training_info["training_params"],
+            "augmentation": training_info["augmentation"]
+        },
+        "git": {
+            "commit_sha": git_sha,
+            "dirty": git_dirty
+        }
+    }
+
+    return manifest
 
 
 def write_run_manifest(params: dict, device: str, mlflow_run_id: str, path: Path) -> dict:
