@@ -1,2 +1,6 @@
 /data_quality.json
 /data_summary.json
+
+/run_manifest.json
+/train_summary.json
+/training_curves.png
