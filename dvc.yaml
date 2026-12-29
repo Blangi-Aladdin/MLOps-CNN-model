@@ -1,0 +1,8 @@
+stages:
+  validate:
+    cmd: uv run --locked python -m src.validate_data
+    deps:
+      - data/raw
+      - src/validate_data.py
+    outs:
+      - reports/data_quality.json
