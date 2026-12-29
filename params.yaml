@@ -9,7 +9,7 @@ train:
   random_state: 42
 
 augmentation:
-  enabled: false
+  enabled: true
   horizontal_flip: 0.50
   rotation_degrees: 10
 
