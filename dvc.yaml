@@ -16,6 +16,31 @@ stages:
     outs:
       - data/processed
       - reports/data_summary.json
+  train:
+    cmd: uv run --locked python -m src.train
+    deps:
+      - data/processed
+      - src/train.py
+      - src/model.py
+      - src/data.py
+      - src/reproducibility.py
+      - src/provenance.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - data.image_size
+      - train
+      - augmentation
+      - compute
+      - tracking
+    outs:
+      - models/model.pt
+      - reports/train_summary.json:
+          cache: false
+      - reports/training_curves.png:
+          cache: false
+      - reports/run_manifest.json:
+          cache: false
   evaluate:
     cmd: uv run --locked python -m src.evaluate
     deps:
