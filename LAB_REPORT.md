@@ -23,7 +23,7 @@ can be reproduced, verified, and tracked.
 
 | src/data.py / src/reproducibility.py | Training DataLoader shuffling uses a generator that is not seeded with the configured random state. | Seed the generator in make_generator() to make data shuffling repeatable. |
 
-| dvc.yaml | The DVC pipeline is not defined, so stage dependencies and automatic recomputation are not configured. | Create dvc.yaml with validate, prepare, train and evaluate stages and their dependencies. |
+| dvc.yaml | The DVC pipeline is not defined, so stage dependencies and automatic recomputation are not configured. | Create a DVC pipeline with validate, prepare and evaluate stages and their dependencies. CNN training is executed separately and tracked with MLflow. |
 
 ### Engineering Checkpoint 1 – Reproducibility
 
