@@ -359,6 +359,26 @@ Command: `uv run --locked dvc repro train`
 | EVALUATE | NOT RUN |
 
 A comment was added to `src/validate_data.py` without changing validation behavior. DVC reran the validation stage, but the quality report remained identical. Therefore, PREPARE and TRAIN were reused.
+
+**Check 3 – Changing train.learning_rate**
+
+Command: `uv run --locked dvc repro train`
+
+| Stage | Observed Result |
+|---|---|
+| VALIDATE | REUSED |
+| PREPARE | REUSED |
+| TRAIN | RERUN |
+| EVALUATE | NOT RUN |
+
+Learning rate: 0.0003
+Git commit: 26a6f34
+MLflow Run ID: 870ba4b0b6434dbfa1e1519a6554043b
+
+Last-epoch validation accuracy: 0.6165
+Last-epoch validation Macro-F1: 0.6109
+
+DVC reran only TRAIN because the learning rate changed.
 ## Milestone 7 – Controlled Experiment Comparison
 
 ### Experiments Performed
@@ -372,13 +392,74 @@ Two training configurations have already been compared:
 
 The augmentation-enabled model achieved its best validation Macro F1 of **0.6336 at epoch 3**.
 
-A separate controlled Run B with `learning_rate = 0.0003`, as required by the guide, remains to be performed.
+A controlled Run B was completed with `learning_rate = 0.0003`.
 
-The complete A/B/C comparison is therefore not yet finalized.
+### Controlled Experiments A/B/C
 
----
+| Experiment | Learning Rate | Dropout | Augmentation | Final Validation Accuracy | Final Validation Macro F1 |
+|---|---:|---:|---|---:|---:|
+| A | 0.001 | 0.30 | Enabled | 61.65% | 0.5665 |
+| B | 0.0003 | 0.30 | Enabled | 61.65% | 0.6109 |
+| C | 0.001 | 0.40 | Enabled | 57.89% | 0.5664 |
+
+Run B achieved a higher last-epoch validation Macro F1 than Run A.
+
+**Run C – Increased dropout**
+
+Learning rate: 0.001
+Dropout: 0.40
+Augmentation: enabled
+
+MLflow Run ID: 70ce8c60a09e405c933731e16eb6329c
+
+Last-epoch validation accuracy: 0.5789
+Last-epoch validation Macro-F1: 0.5664
+
+Run B achieved the highest last-epoch validation Macro-F1
+among A, B and C.
+
+### Model Selection Criteria
+
+The primary selection metric is validation Macro-F1 because it
+gives equal importance to all three classes.
+
+Validation accuracy is used as a tie-breaker.
+
+Based on last-epoch validation Macro-F1, Run B performs
+better than Runs A and C.
+
+### Best Checkpoint Comparison
+
+| Experiment | Best Epoch | Best Validation Macro F1 |
+|---|---:|---:|
+| A | 3 | 0.6336 |
+| B | 4 | 0.6109 |
+| C | 3 | 0.6095 |
+
+Run A achieved the highest best-checkpoint validation Macro F1.
+
+Although Run B had the highest last-epoch Macro F1, Run A
+is the preferred candidate when comparing the saved checkpoints. 
 
 ## Milestone 8 – Model Selection and Final Evaluation
+
+### Final Model Selection and Test Evaluation
+
+Selected experiment: Run A
+
+MLflow Run ID: 06cc9cc93a4a44f3980e3c88c0dedd08
+
+Best validation Macro-F1: 0.6336
+Best epoch: 3
+
+Final test accuracy: 0.640625
+Final test Macro-F1: 0.619828
+
+Run A was selected based on its highest best-checkpoint
+validation Macro-F1 among the three controlled experiments.
+
+The test dataset was used for final evaluation,
+not for selecting the model.
 
 ### Selected Model
 
@@ -443,4 +524,6 @@ The main MLOps components have been implemented and verified:
 - Model checkpointing.
 - Final test evaluation.
 
-**Remaining work before final submission:** complete the Milestone 6 recomputation exercises, run the required learning-rate experiment, finalize the Milestone 7 comparison and update this report with the associated evidence.
+**Remaining work before final submission:** run the final automated tests,
+verify DVC and Git status, synchronize the required files with
+DVC remote storage and GitHub, and check the final report for consistency.
