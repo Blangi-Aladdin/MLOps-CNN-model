@@ -16,3 +16,12 @@ stages:
     outs:
       - data/processed
       - reports/data_summary.json
+  evaluate:
+    cmd: uv run --locked python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - data/processed
+      - params.yaml
+    outs:
+      - reports/test_metrics.json
+      - reports/test_confusion_matrix.png

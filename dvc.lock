@@ -28,8 +28,8 @@ stages:
       nfiles: 1296
     - path: params.yaml
       hash: md5
-      md5: a40edbd549234e1bf9d253d78eaac20e
-      size: 411
+      md5: 3aeb4331f9d72c388d9c8247e56fc3c3
+      size: 442
       isexec: true
     - path: reports/data_quality.json
       hash: md5
@@ -50,3 +50,30 @@ stages:
       hash: md5
       md5: 422c9d8dace4fa15d15852bd874bb519
       size: 589
+  evaluate:
+    cmd: uv run --locked python -m src.evaluate
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 172e714cbd57d97b45f44b90a33edd6c.dir
+      size: 6735923
+      nfiles: 1298
+    - path: params.yaml
+      hash: md5
+      md5: 3aeb4331f9d72c388d9c8247e56fc3c3
+      size: 442
+      isexec: true
+    - path: src/evaluate.py
+      hash: md5
+      md5: a62299e5e82bff9db3215d1e83aab62b
+      size: 6226
+      isexec: true
+    outs:
+    - path: reports/test_confusion_matrix.png
+      hash: md5
+      md5: 661db8c38e4e3fd3a7c6afcc27419c0f
+      size: 93257
+    - path: reports/test_metrics.json
+      hash: md5
+      md5: 6e28c6284f05a7273ad0cb6626f64ab9
+      size: 222

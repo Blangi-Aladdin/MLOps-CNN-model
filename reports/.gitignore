@@ -4,3 +4,5 @@
 /run_manifest.json
 /train_summary.json
 /training_curves.png
+/test_metrics.json
+/test_confusion_matrix.png
