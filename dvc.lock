@@ -15,8 +15,8 @@ stages:
       isexec: true
     - path: src/validate_data.py
       hash: md5
-      md5: 6e9f1218396ec99600c56d6d611aeebf
-      size: 4247
+      md5: d0d219b13b7364da07a774075d8a93d5
+      size: 4389
       isexec: true
     - path: uv.lock
       hash: md5
@@ -26,8 +26,8 @@ stages:
     outs:
     - path: reports/data_quality.json
       hash: md5
-      md5: 74fa2e8edf034c705ff24d35992ce92a
-      size: 213
+      md5: 1e4e0fdcc01a04c50d5bb4315a8945c5
+      size: 631
   prepare:
     cmd: uv run --locked python -m src.prepare
     deps:
@@ -43,8 +43,8 @@ stages:
       isexec: true
     - path: reports/data_quality.json
       hash: md5
-      md5: 74fa2e8edf034c705ff24d35992ce92a
-      size: 213
+      md5: 1e4e0fdcc01a04c50d5bb4315a8945c5
+      size: 631
     - path: src/prepare.py
       hash: md5
       md5: ed44220f7302174d28da12d8c8c52005

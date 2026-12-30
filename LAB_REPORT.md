@@ -366,6 +366,9 @@ Last-epoch validation accuracy: 0.6165
 Last-epoch validation Macro-F1: 0.6109
 
 DVC reran only TRAIN because the learning rate changed.
+
+---
+
 ## Milestone 7 – Controlled Experiment Comparison
 
 ### Experiments Performed
@@ -389,14 +392,8 @@ A controlled Run B was completed with `learning_rate = 0.0003`.
 | B | 0.0003 | 0.30 | Enabled | 61.65% | 0.6109 |
 | C | 0.001 | 0.40 | Enabled | 57.89% | 0.5664 |
 
-Run B achieved a higher last-epoch validation Macro F1 than Run A.
-
-**Run C – Increased dropout**
-
-MLflow Run ID: 70ce8c60a09e405c933731e16eb6329c
-
 Run B achieved the highest last-epoch validation Macro-F1
-among A, B and C.
+among experiments A, B and C.
 
 ### Model Selection Criteria
 
@@ -508,4 +505,4 @@ The main MLOps components have been implemented and verified:
 - GitHub main branch: synchronized.
 
 The technical implementation and final verification of
-AI53 MLOps Project Phase 1 are complete..
+AI53 MLOps Project Phase 1 are complete.

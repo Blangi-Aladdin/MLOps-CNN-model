@@ -20,12 +20,11 @@ def validate_dataset(raw_root: Path) -> dict:
       4. every image can be fully decoded by Pillow (`Image.load()` or equivalent);
       5. no split or class is empty.
 
-    TODO: implement the checks and return a JSON-serializable report.
-    The report must not contain timestamps because it is a DVC output.
     """
     # Initialise le rapport de qualité
     report = {
         "status": "PASS",
+        "classes": sorted(EXPECTED_CLASSES),
         "total_images": 0,
         "splits": {}
     }
@@ -54,6 +53,9 @@ def validate_dataset(raw_root: Path) -> dict:
         # Initialise le compteur d'images de cet ensemble
         total_images = 0
 
+        # Stocke le nombre d'images pour chaque classe
+        class_counts = {}
+
         # Parcourt les 3 classes dans un ordre fixe
         for classe in sorted(EXPECTED_CLASSES):
 
@@ -69,6 +71,9 @@ def validate_dataset(raw_root: Path) -> dict:
 
             # Ajoute le nombre d'images au compteur
             total_images += len(images)
+
+            # Enregistre le nombre d'images de cette classe
+            class_counts[classe] = len(images)
 
             # 4. Vérifie que la classe n'est pas vide
             if not images:
@@ -99,7 +104,8 @@ def validate_dataset(raw_root: Path) -> dict:
         report["total_images"] += total_images
         # Enregistre le nombre d'images de cet ensemble
         report["splits"][split] = {
-            "total_images": total_images
+            "total_images": total_images,
+            "class_counts": class_counts
         }
 
     # Retourne le rapport de validation
