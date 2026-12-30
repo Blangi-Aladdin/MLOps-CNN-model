@@ -204,7 +204,9 @@ def main() -> None:
         # 7. TRAIN + VALIDATE
         # =====================================================
         start = time.perf_counter()
-
+        # Meilleur score de validation observé
+        best_f1 = float("-inf")
+        best_epoch = 0
         for epoch in range(1, epochs + 1):
             train_metrics = run_epoch(
                 model, train_loader, criterion, optimizer, device, True
@@ -212,6 +214,16 @@ def main() -> None:
             val_metrics = run_epoch(
                 model, val_loader, criterion, None, device, False
             )
+
+            # Vérifier si cette époque est la meilleure
+            if val_metrics["macro_f1"] > best_f1:
+                best_f1 = val_metrics["macro_f1"]
+                best_epoch = epoch
+                # Conserver une copie indépendante des meilleurs poids
+                best_model_state = {
+                    name: tensor.detach().cpu().clone()
+                    for name, tensor in model.state_dict().items()
+                }
 
             history["train_loss"].append(train_metrics["loss"])
             history["val_loss"].append(val_metrics["loss"])
@@ -238,6 +250,11 @@ def main() -> None:
         training_seconds = time.perf_counter() - start
         # Enregistre la durée totale d'entraînement en secondes
         mlflow.log_metric("training_seconds", training_seconds)
+        # Restaurer les poids de la meilleure époque
+        model.load_state_dict(best_model_state)
+        # Enregistrer les performances du meilleur checkpoint
+        mlflow.log_metric("best_val_macro_f1", best_f1)
+        mlflow.log_metric("best_epoch", best_epoch)
 
         # =====================================================
         # 8. CREATE LOCAL OUTPUTS
@@ -247,7 +264,7 @@ def main() -> None:
 
         torch.save(
             {
-                "model_state_dict": model.state_dict(),
+                "model_state_dict": best_model_state,
                 "class_names": list(class_names),
                 "image_size": int(params["data"]["image_size"]),
                 "dropout": float(params["train"]["dropout"]),
