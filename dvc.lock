@@ -15,8 +15,8 @@ stages:
       isexec: true
     - path: src/validate_data.py
       hash: md5
-      md5: 4c64024cb363aa2965a6a7ccc0f68b7e
-      size: 4176
+      md5: 6e9f1218396ec99600c56d6d611aeebf
+      size: 4247
       isexec: true
     - path: uv.lock
       hash: md5

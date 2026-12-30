@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from PIL import Image
+# DVC experiment: comment added without changing validation behavior.
 
 EXPECTED_SPLITS = {"train": 1034, "validation": 133, "test": 128}
 EXPECTED_CLASSES = {"angular_leaf_spot", "bean_rust", "healthy"}
