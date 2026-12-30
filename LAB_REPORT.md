@@ -319,20 +319,7 @@ For these predictions, all pipeline outputs are assumed to be up to date, and th
 - TRAIN: REUSED because the prepared dataset and training inputs remain unchanged.
 - EVALUATE: REUSED because the selected model and test inputs remain unchanged.
 
-### Explanation – Learning Rate Change
 
-Changing `train.learning_rate` affects the training configuration.
-
-- **VALIDATE:** Reused because the raw dataset and validation dependencies remain unchanged.
-- **PREPARE:** Reused because image preprocessing does not depend on the learning rate.
-- **TRAIN:** Rerun because the training stage depends on `train.learning_rate`.
-- **EVALUATE:** Reused because the selected MLflow Run ID remains unchanged.
-
-### Remaining Milestone 6 Work
-
-The remaining prediction cases, actual DVC recomputation results and the controlled learning-rate experiment must still be documented.
-
----
 ### Practical DVC Re-execution Checks
 
 **Check 1 – No changes**
@@ -406,14 +393,7 @@ Run B achieved a higher last-epoch validation Macro F1 than Run A.
 
 **Run C – Increased dropout**
 
-Learning rate: 0.001
-Dropout: 0.40
-Augmentation: enabled
-
 MLflow Run ID: 70ce8c60a09e405c933731e16eb6329c
-
-Last-epoch validation accuracy: 0.5789
-Last-epoch validation Macro-F1: 0.5664
 
 Run B achieved the highest last-epoch validation Macro-F1
 among A, B and C.
@@ -441,6 +421,14 @@ Run A achieved the highest best-checkpoint validation Macro F1.
 Although Run B had the highest last-epoch Macro F1, Run A
 is the preferred candidate when comparing the saved checkpoints. 
 
+### MLflow Run References
+
+| Experiment | MLflow Run ID |
+|---|---|
+| A | `06cc9cc93a4a44f3980e3c88c0dedd08` |
+| B | `870ba4b0b6434dbfa1e1519a6554043b` |
+| C | `70ce8c60a09e405c933731e16eb6329c` |
+
 ## Milestone 8 – Model Selection and Final Evaluation
 
 ### Final Model Selection and Test Evaluation
@@ -460,18 +448,6 @@ validation Macro-F1 among the three controlled experiments.
 
 The test dataset was used for final evaluation,
 not for selecting the model.
-
-### Selected Model
-
-The selected MLflow Run ID is:
-
-```text
-06cc9cc93a4a44f3980e3c88c0dedd08
-```
-
-This Run used data augmentation and model checkpointing.
-
-Its best validation Macro F1 was **0.6336**, achieved at epoch 3.
 
 ### Final Test Results
 
@@ -523,7 +499,13 @@ The main MLOps components have been implemented and verified:
 - MLflow tracking and experiment provenance.
 - Model checkpointing.
 - Final test evaluation.
+### Final Verification Status
 
-**Remaining work before final submission:** run the final automated tests,
-verify DVC and Git status, synchronize the required files with
-DVC remote storage and GitHub, and check the final report for consistency.
+- Automated tests: 19 passed.
+- DVC pipeline: up to date.
+- DVC remote storage: synchronized, including Git history.
+- Git working tree: clean.
+- GitHub main branch: synchronized.
+
+The technical implementation and final verification of
+AI53 MLOps Project Phase 1 are complete..
