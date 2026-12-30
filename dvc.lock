@@ -77,3 +77,81 @@ stages:
       hash: md5
       md5: 6e28c6284f05a7273ad0cb6626f64ab9
       size: 222
+  train:
+    cmd: uv run --locked python -m src.train
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 172e714cbd57d97b45f44b90a33edd6c.dir
+      size: 6735923
+      nfiles: 1298
+    - path: pyproject.toml
+      hash: md5
+      md5: e648e5a0e6d5deb56529b84d5a92f886
+      size: 827
+      isexec: true
+    - path: src/data.py
+      hash: md5
+      md5: 68a3090573fc5afa12eb0db23eae24cd
+      size: 2196
+      isexec: true
+    - path: src/model.py
+      hash: md5
+      md5: a57ec51135658d3a5c323f74393a44b4
+      size: 1081
+      isexec: true
+    - path: src/provenance.py
+      hash: md5
+      md5: 5c1ac751173755cd168c185f4cdd15cd
+      size: 4430
+      isexec: true
+    - path: src/reproducibility.py
+      hash: md5
+      md5: 0bcdfa757dedb0328248a95bb297399a
+      size: 912
+      isexec: true
+    - path: src/train.py
+      hash: md5
+      md5: f56baa8b8b9b7105f66a5c91fe70e65c
+      size: 14291
+      isexec: true
+    - path: uv.lock
+      hash: md5
+      md5: afd72528b6d3d31bcbf88c92b0545f40
+      size: 373304
+      isexec: true
+    params:
+      params.yaml:
+        augmentation:
+          enabled: true
+          horizontal_flip: 0.5
+          rotation_degrees: 10
+        compute:
+          device: auto
+        data.image_size: 96
+        tracking:
+          uri: http://127.0.0.1:5000
+          experiment: bean-image-classification
+        train:
+          batch_size: 8
+          epochs: 4
+          learning_rate: 0.001
+          dropout: 0.3
+          random_state: 42
+    outs:
+    - path: models/model.pt
+      hash: md5
+      md5: c34c5186ef2793273cde0721fd57ad9a
+      size: 98225
+    - path: reports/run_manifest.json
+      hash: md5
+      md5: 0692ed304fe05afd2ca22ed4ce94f8cc
+      size: 948
+    - path: reports/train_summary.json
+      hash: md5
+      md5: d13716a1019797f4507d8fbda97e708b
+      size: 247
+    - path: reports/training_curves.png
+      hash: md5
+      md5: 63f7f220a5ce4bbac9e69e242413b6ed
+      size: 102889
